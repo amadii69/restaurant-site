@@ -1,18 +1,12 @@
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
+apiVersion: route.openshift.io/v1
+kind: Route
 metadata:
-  name: restaurant-httproute
+  name: restaurant-site
   namespace: restaurant
 spec:
-  parentRefs:
-  - name: restaurant-gateway
-    namespace: nginx-gateway
-  rules:
-  - matches:
-    - path:
-        type: PathPrefix
-        value: /
-    backendRefs:
-    - name: restaurant-service
-      namespace: restaurant
-      port: 8080
+  host: restaurant.apps.ocp4.ocplab.ops    # optional: leave this line out for an automatic name
+  to:
+    kind: Service
+    name: restaurant-service# your Service's name
+  port:
+    targetPort: 8080     
