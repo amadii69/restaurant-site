@@ -15,4 +15,4 @@ spec:
     backendRefs:
     - name: restaurant-service
       namespace: restaurant
-      port: 80
+      port: 8080
