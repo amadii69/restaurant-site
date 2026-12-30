@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: restaurant-site
-        image: amadii/restaurant-site:v2
+        image: amadii/restaurant-site:v6
         imagePullPolicy: Always
 
         ports:
